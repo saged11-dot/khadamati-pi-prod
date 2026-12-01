@@ -134,7 +134,48 @@ footer .frow{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .privacy h3{margin:16px 0 4px}
 .privacy p,.privacy li{color:var(--muted)}
 </style>
-</head>
+<style id="pi-skin">/* PREVIEW ONLY skin: Robabikia / Zezenia visual language */
+body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#f4f7f7}
+header{position:relative;background:linear-gradient(135deg,#095e61,#0d7377);border:0;color:#fff;padding-bottom:2px}
+.hbar{padding:12px 0 8px}
+.brand{color:#fff;font-size:1.2rem}
+.brand small{color:#fff;opacity:.85}
+.brand .mark{background:#fff;border-radius:12px;box-shadow:0 2px 8px #0004}
+.brand .mark svg{stroke:#095e61}
+.langsel button{background:#ffffff2e;color:#fff;border:0;border-radius:14px;min-height:32px;padding:4px 11px;font-size:.8rem;font-weight:600}
+.langsel button.on{background:#fff;color:#095e61}
+#authArea .btn,#authArea .btn.ghost{background:#fff;color:#095e61;border:0;border-radius:20px;font-weight:800;padding:8px 16px}
+.hsearch{padding:0 0 12px}
+.hsearch .field{flex:1 1 100%}
+.hsearch .field label{display:none}
+.hsearch .field input{border:0;border-radius:14px;height:46px;background:#fff;color:#132626;box-shadow:0 1px 6px #062b2b33;padding:0 14px}
+.hero{background:linear-gradient(135deg,#095e61,#0d7377);border-radius:0 0 22px 22px;padding:6px 0 22px;box-shadow:0 4px 14px #095e6133}
+.hero h1{font-size:1.3rem;margin-bottom:8px}
+.hero p{font-size:.9rem;opacity:.9}
+.hero .pi-note{background:#ffffff26;border-color:#ffffff4d;border-radius:14px}
+.tabs{margin:16px 0 8px}
+.tab{border:0;border-radius:16px;box-shadow:0 1px 6px #0f2a2a18;padding:16px 10px}
+.tab.on{outline:0;box-shadow:0 0 0 2px #0d7377;background:#fff}
+.tab .ic{border-radius:12px;background:#e6f4f4}
+.tab b{font-size:.95rem}
+.tab span{font-size:.76rem}
+.subnav button{border:1px solid #dfe6e6;border-radius:22px;font-weight:600;background:#fff;font-size:.9rem}
+.subnav button.on{background:#0d7377;color:#fff;border-color:#0d7377}
+.filters{border:0;border-radius:16px;box-shadow:0 1px 6px #0f2a2a18;padding:16px}
+.field label{font-size:.8rem;font-weight:500}
+.field input,.field select{border-radius:11px;border-color:#dfe6e6;background:#fff}
+.card{border:0;border-radius:16px;box-shadow:0 1px 6px #0f2a2a18;padding:16px}
+.card h3{font-size:1.02rem;font-weight:700}
+.price{color:#095e61;font-weight:800}
+.chip{border-radius:22px;font-weight:600;background:#eef3f3}
+.btn{border-radius:12px;font-weight:700}
+.panel{border:0;border-radius:16px;box-shadow:0 1px 6px #0f2a2a18}
+.hsearch{padding:0 16px 12px!important}.hsearch .field{margin:0}.langsel{position:relative;display:block}.langcur{display:flex;align-items:center;gap:6px;background:#ffffff2e;color:#fff;border-radius:14px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer;min-height:32px}
+.langmenu{display:none;position:absolute;top:calc(100% + 6px);inset-inline-end:0;background:#fff;border-radius:12px;box-shadow:0 6px 20px #0003;padding:4px;z-index:50;min-width:120px;flex-direction:column;gap:0}
+.langsel.open .langmenu{display:flex}
+.langmenu button{background:#fff!important;color:#132626!important;border:0!important;border-radius:9px!important;text-align:start;padding:10px 12px!important;min-height:40px;font-size:.88rem!important;font-weight:600}
+.langmenu button.on{background:#e6f4f4!important;color:#095e61!important}
+.hbar{padding-inline:16px!important}</style></head>
 <body>
 
 <header>
@@ -144,14 +185,10 @@ footer .frow{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
       <span><span data-i="appName">خدماتي</span><small data-i="tagline">خدمات حسب الطلب · الدفع بـ Pi</small></span>
     </div>
     <div class="hspacer"></div>
-    <div class="langsel" role="group" aria-label="Language">
-      <button data-lang="ar">العربية</button>
-      <button data-lang="en">English</button>
-      <button data-lang="fr">Français</button>
-      <button data-lang="es">Español</button>
-    </div>
+    <div class="langsel" role="group" aria-label="Language"><div class="langcur" id="langCur" role="button" tabindex="0"><span id="langCurTxt">العربية</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></div><div class="langmenu" id="langMenu"><button data-lang="ar">العربية</button><button data-lang="en">English</button><button data-lang="fr">Français</button><button data-lang="es">Español</button></div></div>
     <div id="authArea"></div>
   </div>
+<div class="wrap hsearch"><div class="field"><label data-i="fSearch">بحث</label><input id="fSearch" type="search"></div></div>
 </header>
 
 <section class="hero">
@@ -174,7 +211,7 @@ footer .frow{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   </div>
 
   <section id="filters" class="filters">
-    <div class="field"><label data-i="fSearch">بحث</label><input id="fSearch" type="search"></div>
+    
     <div class="field"><label data-i="fCountry">البلد</label><select id="fCountry"></select></div>
     <div class="field"><label data-i="fGov">المحافظة</label><select id="fGov"></select></div>
     <div class="field"><label data-i="fCity">المدينة</label><input id="fCity" type="text"></div>
@@ -592,5 +629,7 @@ window.addEventListener("load",function(){ if(!user){ try{ if(typeof Pi!=="undef
 applyLang();
 syncSubNav();
 </script>
-</body>
+<script>(function(){var s=document.querySelector(".langsel"),c=document.getElementById("langCur");c.addEventListener("click",function(e){e.stopPropagation();s.classList.toggle("open");});document.addEventListener("click",function(){s.classList.remove("open");});
+function upd(){var b=s.querySelector("button.on");if(b)document.getElementById("langCurTxt").textContent=b.textContent;}
+s.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){setTimeout(upd,0);s.classList.remove("open");});});upd();window.__openLang=function(){s.classList.add("open")};})();</script></body>
 </html>
