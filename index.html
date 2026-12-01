@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>خدماتي Khadamati</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d7377; --teal-dark:#095e61; --teal-light:#e6f4f4; --teal-mid:#14a3a7;
+  --bg:#f7f9f9; --surface:#ffffff; --surface2:#eef3f3;
+  --text:#132626; --muted:#5b6f6f; --border:#d9e6e6;
+  --gold:#c79a1a; --danger:#b42318; --ok:#067647;
+  --radius:14px; --shadow:0 4px 18px rgba(9,94,97,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1717; --surface:#132222; --surface2:#1a2d2d; --text:#eaf4f4; --muted:#9db8b8; --border:#294040; --teal-light:#173636; --shadow:0 4px 18px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+button,[role="button"],select,input,textarea{font:inherit}
+button,select,input:not([type=checkbox]){min-height:44px}
+a{color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){a{color:#5fd1d4}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--border)}
+.hbar{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.brand{color:#5fd1d4}}
+.brand .mark{width:42px;height:42px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.brand small{display:block;font-size:.72rem;font-weight:500;color:var(--muted);line-height:1.2}
+.hspacer{flex:1}
+.langsel{display:flex;gap:4px;flex-wrap:wrap}
+.langsel button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px;font-size:.85rem}
+.langsel button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn{border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;background:var(--teal);color:#fff;display:inline-flex;align-items:center;gap:7px;justify-content:center;text-decoration:none}
+.btn:hover{background:var(--teal-dark)}
+.btn.ghost{background:transparent;color:var(--teal-dark);border:1.5px solid var(--teal)}
+@media (prefers-color-scheme: dark){.btn.ghost{color:#5fd1d4;border-color:#5fd1d4}}
+.btn.light{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:var(--danger)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:.88rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--teal-dark),var(--teal) 55%,var(--teal-mid));color:#fff;padding:30px 0 26px}
+.hero h1{margin:0 0 6px;font-size:1.7rem;line-height:1.3}
+.hero p{margin:0;opacity:.92;max-width:640px}
+.hero .pi-note{margin-top:12px;display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+/* section tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+@media(max-width:640px){.tabs{grid-template-columns:repeat(2,1fr)}}
+.tab{border:1.5px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:14px 10px;cursor:pointer;text-align:center;color:var(--text);box-shadow:var(--shadow)}
+.tab .ic{width:46px;height:46px;margin:0 auto 6px;border-radius:12px;background:var(--teal-light);display:grid;place-items:center;color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.tab .ic{color:#5fd1d4}}
+.tab b{display:block;font-size:1rem}
+.tab span{font-size:.8rem;color:var(--muted)}
+.tab.on{border-color:var(--teal);background:var(--teal-light);outline:2px solid var(--teal)}
+/* subnav */
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.subnav button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;min-height:40px}
+.subnav button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+/* filters */
+.filters{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:end;box-shadow:var(--shadow)}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 160px}
+.field label{font-size:.82rem;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:var(--surface);color:var(--text);width:100%}
+.field textarea{min-height:84px;resize:vertical}
+.checkline{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
+.checkline input{width:20px;height:20px;accent-color:var(--teal)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:16px 0 30px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600}
+.chip.loc{color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.chip.loc{color:#5fd1d4}}
+.price{font-size:1.25rem;font-weight:800;color:var(--teal-dark)}
+@media (prefers-color-scheme: dark){.price{color:#5fd1d4}}
+.price small{font-size:.8rem;color:var(--muted);font-weight:500}
+.stars{color:var(--gold);font-weight:700}
+.demo-badge{background:#fdf3d7;color:#7a5b00;border:1px solid #ecd27a;border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:700;display:inline-block}
+@media (prefers-color-scheme: dark){.demo-badge{background:#3a2f08;color:#f2d06b;border-color:#6b5710}}
+.status-open{color:var(--ok);font-weight:700}
+.status-acc{color:var(--gold);font-weight:700}
+.card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.empty{background:var(--surface);border:1.5px dashed var(--border);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted);margin:16px 0 30px}
+/* forms */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin:16px 0 30px}
+.panel h2{margin:0 0 4px;font-size:1.25rem}
+.panel .sub{color:var(--muted);margin:0 0 14px;font-size:.93rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.fgrid .full{grid-column:1/-1}
+.notice{border-radius:10px;padding:11px 13px;font-size:.9rem;margin:10px 0}
+.notice.warn{background:#fdf3d7;color:#7a5b00;border:1px solid #ecd27a}
+.notice.info{background:var(--teal-light);color:var(--text);border:1px solid var(--border)}
+@media (prefers-color-scheme: dark){.notice.warn{background:#3a2f08;color:#f2d06b}}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(6,25,25,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+@media(min-width:700px){.overlay{align-items:center}}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px}
+@media(min-width:700px){.sheet{border-radius:18px}}
+.sheet h2{margin:0 0 6px}
+.sheet .x{float:inline-end;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:1.1rem;color:var(--text)}
+/* chat */
+.chatlist{display:flex;flex-direction:column;gap:8px}
+.chatitem{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px;text-align:start;cursor:pointer;color:var(--text);width:100%}
+.chatitem b{display:block}
+.chatitem span{color:var(--muted);font-size:.85rem}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto;padding:6px 0}
+.msg{max-width:82%;padding:9px 12px;border-radius:14px;font-size:.94rem;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--teal);color:#fff;border-end-end-radius:4px}
+.msg.them{align-self:flex-start;background:var(--surface2);border:1px solid var(--border);border-start-end-radius:4px}
+.msg small{display:block;opacity:.75;font-size:.72rem;margin-top:2px}
+.chatrow{display:flex;gap:8px}
+.chatrow input{flex:1;border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:var(--surface);color:var(--text)}
+footer{border-top:1px solid var(--border);background:var(--surface);padding:20px 0 30px;margin-top:10px;color:var(--muted);font-size:.9rem}
+footer .frow{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--teal-dark);color:#fff;padding:11px 18px;border-radius:12px;z-index:90;display:none;max-width:92vw;text-align:center;font-weight:600;box-shadow:var(--shadow)}
+[dir="ltr"] .toast{transform:translateX(-50%)}
+.hidden{display:none!important}
+.userchip{display:flex;align-items:center;gap:8px;font-weight:600}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.privacy h3{margin:16px 0 4px}
+.privacy p,.privacy li{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>
+      <span><span data-i="appName">خدماتي</span><small data-i="tagline">خدمات حسب الطلب · الدفع بـ Pi</small></span>
+    </div>
+    <div class="hspacer"></div>
+    <div class="langsel" role="group" aria-label="Language">
+      <button data-lang="ar">العربية</button>
+      <button data-lang="en">English</button>
+      <button data-lang="fr">Français</button>
+      <button data-lang="es">Español</button>
+    </div>
+    <div id="authArea"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 data-i="heroTitle">اطلب أي خدمة… وأقرب مزوّد يقبل طلبك</h1>
+    <p data-i="heroText">نقل ذكي، توصيل، صيانة، وخدمات أخرى — على مستوى مدينتك ومحافظتك كلها. انشر طلبك أو احجز مزوّد خدمة مباشرة، وتواصل معه في شات خاص.</p>
+    <span class="pi-note" data-i="heroPi">كل الأسعار بعملة Pi (π)</span>
+  </div>
+</section>
+
+<main class="wrap">
+  <nav class="tabs" id="sectionTabs" aria-label="Sections"></nav>
+
+  <div class="subnav" id="subNav">
+    <button data-view="providers" class="on" data-i="viewProviders">مزوّدو الخدمة</button>
+    <button data-view="requests" data-i="viewRequests">طلبات العملاء</button>
+    <button data-view="newrequest" data-i="viewNewRequest">+ انشر طلب خدمة</button>
+    <button data-view="newservice" data-i="viewNewService">+ اعرض خدمتك</button>
+    <button data-view="mine" data-i="viewMine">طلباتي ومحادثاتي</button>
+  </div>
+
+  <section id="filters" class="filters">
+    <div class="field"><label data-i="fSearch">بحث</label><input id="fSearch" type="search"></div>
+    <div class="field"><label data-i="fCountry">البلد</label><select id="fCountry"></select></div>
+    <div class="field"><label data-i="fGov">المحافظة</label><select id="fGov"></select></div>
+    <div class="field"><label data-i="fCity">المدينة</label><input id="fCity" type="text"></div>
+    <label class="checkline"><input type="checkbox" id="fMyCountry"> <span data-i="fMyCountry">بلدي بس</span></label>
+    <label class="checkline"><input type="checkbox" id="fNear"> <span data-i="fNear">القريبين مني</span></label>
+  </section>
+
+  <section id="listArea"></section>
+  <section id="formArea"></section>
+  <section id="mineArea"></section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <span data-i="footText">خدماتي — سوق خدمات حسب الطلب لهاكاثون Pi Next. بياناتك محفوظة في متصفحك فقط.</span>
+    <span class="hspacer" style="flex:1"></span>
+    <button class="btn light sm" id="privacyBtn" data-i="privacyLink">سياسة الخصوصية</button>
+  </div>
+</footer>
+
+<!-- Auth modal -->
+<div class="overlay" id="authModal">
+  <div class="sheet">
+    <button class="x" data-close="authModal">✕</button>
+    <h2 data-i="authTitle">الدخول بحساب Pi</h2>
+    <div id="piPane">
+      <div id="piStatus"></div>
+      <p class="notice warn" data-i="piOutsideNote">خدماتي لرواد Pi فقط — الدخول بحساب Pi من داخل Pi Browser. افتح التطبيق من Pi Browser ليدخل تلقائيًا بحساب Pi.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Chat modal -->
+<div class="overlay" id="chatModal">
+  <div class="sheet">
+    <button class="x" data-close="chatModal">✕</button>
+    <h2 id="chatTitle"></h2>
+    <p class="notice info" data-i="chatPrivateNote">شات خاص: لا يراه إلا أنت والطرف الآخر، ولا تظهر أرقام الهواتف هنا أبدًا.</p>
+    <div class="msgs" id="chatMsgs"></div>
+    <form class="chatrow" id="chatForm"><input id="chatInput" required><button class="btn" type="submit" data-i="send">إرسال</button></form>
+  </div>
+</div>
+
+<!-- Privacy modal -->
+<div class="overlay" id="privacyModal">
+  <div class="sheet privacy">
+    <button class="x" data-close="privacyModal">✕</button>
+    <h2 data-i="privacyTitle">سياسة الخصوصية</h2>
+    <div id="privacyBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ i18n ============ */
+var I = {
+ar:{appName:"خدماتي",tagline:"خدمات حسب الطلب · الدفع بـ Pi",heroTitle:"اطلب أي خدمة… وأقرب مزوّد يقبل طلبك",heroText:"نقل ذكي، توصيل، صيانة، وخدمات أخرى — في بلدك ومحافظتك ومدينتك، وبالأربع لغات. انشر طلبك أو احجز مزوّد خدمة مباشرة، وتواصل معه في شات خاص.",heroPi:"كل الأسعار بعملة Pi (π) · نطاق دولي: بلد ← محافظة ← مدينة",viewProviders:"مزوّدو الخدمة",viewRequests:"طلبات العملاء",viewNewRequest:"+ انشر طلب خدمة",viewNewService:"+ اعرض خدمتك",viewMine:"طلباتي ومحادثاتي",fSearch:"بحث",fCountry:"البلد",fGov:"المحافظة",fCity:"المدينة",fMyCountry:"بلدي بس",fNear:"القريبين مني",allCountries:"كل البلدان",allGovs:"كل المحافظات",searchPh:"ابحث عن خدمة أو مزوّد…",cityPh:"اكتب اسم المدينة",authTitle:"الدخول بحساب Pi",name:"الاسم",country:"البلد",gov:"المحافظة",city:"المدينة",piOutsideNote:"خدماتي لرواد Pi فقط — الدخول بحساب Pi من داخل Pi Browser. افتح التطبيق من Pi Browser ليدخل تلقائيًا بحساب Pi.",piChecking:"جارٍ التحقق من Pi Browser…",piDetected:"تم اكتشاف Pi Browser — جارٍ تسجيل الدخول تلقائيًا بحساب Pi…",piWelcome:"تم الدخول بحساب Pi الموثّق:",piNotBrowser:"أنت لست داخل Pi Browser، لذلك الدخول الموثّق بـ Pi غير متاح هنا.",piAuthFailed:"تعذّر تسجيل الدخول بـ Pi — تأكد أن التطبيق مسجَّل في Pi Developer Portal.",chatPrivateNote:"شات خاص: لا يراه إلا أنت والطرف الآخر، ولا تظهر أرقام الهواتف هنا أبدًا.",send:"إرسال",privacyLink:"سياسة الخصوصية",privacyTitle:"سياسة الخصوصية",footText:"خدماتي — سوق خدمات دولي حسب الطلب لهاكاثون Pi Next. بياناتك محفوظة في متصفحك فقط.",login:"تسجيل الدخول",logout:"خروج",hello:"أهلًا،",demo:"عرض تجريبي",demoCant:"بيانات تجريبية للعرض فقط — لا يمكن مراسلة صاحبها أو حجزها.",book:"احجز الآن",message:"مراسلة",accept:"قبول الطلب",accepted:"تم القبول",open:"مفتوح",perRide:"للمشوار",perDelivery:"للتوصيلة",perJob:"للشغلانة",perHour:"للساعة",rating:"التقييم",reviews:"تقييم",available:"متاح الآن",from:"من",to:"إلى",passengers:"عدد الركاب",itemType:"نوع التوصيل",food:"أكل",parcel:"طرد",subtype:"نوع الخدمة",price:"السعر",desc:"الوصف",title:"العنوان",publish:"نشر",needLogin:"سجّل الدخول أولًا لتتمكن من المتابعة.",posted:"تم النشر بنجاح.",requestAccepted:"قبلت الطلب — افتح الشات للاتفاق مع العميل.",bookedChat:"تم فتح شات خاص مع المزوّد — اتفقا على التفاصيل هنا.",noResults:"لا توجد نتائج مطابقة للفلاتر الحالية.",noMine:"لا يوجد شيء هنا بعد — انشر طلبًا أو اعرض خدمة من التبويبات بالأعلى.",myRequests:"طلباتي المنشورة",myServices:"خدماتي المعروضة",myChats:"محادثاتي الخاصة",chatWith:"شات مع",noChats:"لا توجد محادثات بعد.",typeMsg:"اكتب رسالتك…",newRequestTitle:"انشر طلب خدمة",newRequestSub:"اكتب تفاصيل طلبك، وسيراه المزوّدون في بلدك ومحافظتك ويقبل أقربهم.",newServiceTitle:"اعرض خدمتك كمزوّد",newServiceSub:"صف خدمتك وسعرك بالباي ومكانك (البلد والمحافظة والمدينة) ليحجزك العملاء مباشرة.",section:"القسم",budget:"الميزانية المقترحة",deleteItem:"حذف",deleted:"تم الحذف.",loginFirstChat:"سجّل الدخول أولًا لبدء الشات.",ownItem:"هذا إعلانك أنت.",sec_transport:"نقل ذكي",sec_transport_d:"مشاوير وسائقون قريبون",sec_delivery:"توصيل دلفري",sec_delivery_d:"أكل وطرود من مكان لمكان",sec_maintenance:"صيانة",sec_maintenance_d:"سباكة وكهرباء وأجهزة",sec_other:"خدمات أخرى",sec_other_d:"تدريس وتنظيف وغيرها",privacyBody:"<h3>الدخول بحساب Pi فقط</h3><p>خدماتي لرواد Pi فقط: الدخول بحساب Pi من داخل Pi Browser، ولا يوجد أي دخول برقم هاتف أو بريد إلكتروني. لا نطلب رقم هاتفك أبدًا.</p><h3>الشات خاص تمامًا</h3><p>التواصل بين طالب الخدمة ومزوّدها يتم في شات خاص لا يراه إلا الطرفان فقط. لا يستطيع أي مستخدم ثالث قراءة محادثاتك.</p><h3>الدفع بـ Pi</h3><p>كل الأسعار داخل التطبيق بعملة Pi (π). الاتفاق على الدفع يتم بين الطرفين داخل الشات الخاص، والدفع الفعلي من محفظة Pi الخاصة بك داخل Pi Browser.</p><h3>بياناتك على جهازك</h3><p>هذه النسخة لا تستخدم خادمًا: حسابك وإعلاناتك ومحادثاتك تُحفظ في متصفح جهازك فقط (localStorage)، ومسح بيانات المتصفح يمسحها نهائيًا.</p><h3>الدخول بـ Pi</h3><p>داخل Pi Browser يتم الدخول تلقائيًا وموثّقًا بحساب Pi الفاتح للمتصفح. خارج Pi Browser الدخول غير متاح.</p><h3>النطاق الدولي</h3><p>التطبيق دولي لأن Pi عملة دولية: كل خدمة وطلب مرتبطان ببلد ومحافظة ومدينة، ويمكنك التصفية بالبلد والمحافظة أو تفعيل خيار «بلدي بس».</p>"},
+en:{appName:"Khadamati",tagline:"On-demand services · Pay with Pi",heroTitle:"Request any service… the nearest provider accepts",heroText:"Smart transport, delivery, maintenance and more — in your country, governorate and city, in four languages. Post a request or book a provider directly and chat privately.",heroPi:"All prices in Pi (π) · International: Country → Governorate → City",viewProviders:"Providers",viewRequests:"Customer requests",viewNewRequest:"+ Post a request",viewNewService:"+ Offer your service",viewMine:"My requests & chats",fSearch:"Search",fCountry:"Country",fGov:"Governorate",fCity:"City",fMyCountry:"My country only",fNear:"Near me",allCountries:"All countries",allGovs:"All governorates",searchPh:"Search a service or provider…",cityPh:"Type a city name",authTitle:"Sign in with Pi",name:"Name",country:"Country",gov:"Governorate",city:"City",piOutsideNote:"Khadamati is for Pi Pioneers only — sign in with your Pi account from inside Pi Browser. Open the app in Pi Browser to enter automatically with your Pi account.",piChecking:"Checking for Pi Browser…",piDetected:"Pi Browser detected — signing you in automatically with your Pi account…",piWelcome:"Signed in with verified Pi account:",piNotBrowser:"You are not inside Pi Browser, so verified Pi sign-in is unavailable here.",piAuthFailed:"Pi sign-in failed — make sure the app is registered in the Pi Developer Portal.",chatPrivateNote:"Private chat: only you and the other party can see it. Phone numbers never appear here.",send:"Send",privacyLink:"Privacy policy",privacyTitle:"Privacy Policy",footText:"Khadamati — an international on-demand services market for the Pi Next Hackathon. Your data is stored only in your browser.",login:"Sign in",logout:"Log out",hello:"Hello,",demo:"Demo",demoCant:"Demo data for display only — you cannot message or book it.",book:"Book now",message:"Message",accept:"Accept request",accepted:"Accepted",open:"Open",perRide:"per ride",perDelivery:"per delivery",perJob:"per job",perHour:"per hour",rating:"Rating",reviews:"reviews",available:"Available now",from:"From",to:"To",passengers:"Passengers",itemType:"Delivery type",food:"Food",parcel:"Parcel",subtype:"Service type",price:"Price",desc:"Description",title:"Title",publish:"Publish",needLogin:"Please sign in first to continue.",posted:"Published successfully.",requestAccepted:"You accepted the request — open the chat to agree with the customer.",bookedChat:"A private chat with the provider is open — agree on the details there.",noResults:"No results match the current filters.",noMine:"Nothing here yet — post a request or offer a service from the tabs above.",myRequests:"My posted requests",myServices:"My offered services",myChats:"My private chats",chatWith:"Chat with",noChats:"No chats yet.",typeMsg:"Type your message…",newRequestTitle:"Post a service request",newRequestSub:"Describe your request; providers in your country and governorate will see it and the nearest one accepts.",newServiceTitle:"Offer your service",newServiceSub:"Describe your service, its Pi price and your location (country, governorate, city) so customers can book you directly.",section:"Section",budget:"Suggested budget",deleteItem:"Delete",deleted:"Deleted.",loginFirstChat:"Sign in first to start a chat.",ownItem:"This is your own listing.",sec_transport:"Smart Transport",sec_transport_d:"Rides & nearby drivers",sec_delivery:"Delivery",sec_delivery_d:"Food & parcels, place to place",sec_maintenance:"Maintenance",sec_maintenance_d:"Plumbing, electrical, appliances",sec_other:"Other Services",sec_other_d:"Tutoring, cleaning & more",privacyBody:"<h3>Pi sign-in only</h3><p>Khadamati is for Pi Pioneers only: sign in with your Pi account from inside Pi Browser. There is no phone or email sign-in. We never ask for your phone number.</p><h3>Chat is fully private</h3><p>Communication between a customer and a provider happens in a private chat visible only to the two of them. No third user can read your conversations.</p><h3>Paying with Pi</h3><p>All prices in the app are in Pi (π). Payment is agreed between the two parties in the private chat, and actual payment is made from your Pi wallet inside Pi Browser.</p><h3>Your data stays on your device</h3><p>This version uses no server: your account, listings and chats are stored only in your device's browser (localStorage), and clearing browser data deletes them permanently.</p><h3>Pi sign-in</h3><p>Inside Pi Browser, sign-in is automatic and verified with the Pi account open in the browser. Outside Pi Browser, sign-in is unavailable.</p><h3>International scope</h3><p>The app is international because Pi is an international currency: every service and request is tied to a country, governorate and city, and you can filter by country and governorate or enable “My country only”.</p>"},
+fr:{appName:"Khadamati",tagline:"Services à la demande · Payez en Pi",heroTitle:"Demandez un service… le prestataire le plus proche accepte",heroText:"Transport intelligent, livraison, maintenance et plus — dans votre pays, gouvernorat et ville, en quatre langues. Publiez une demande ou réservez directement et discutez en privé.",heroPi:"Tous les prix en Pi (π) · International : Pays → Gouvernorat → Ville",viewProviders:"Prestataires",viewRequests:"Demandes des clients",viewNewRequest:"+ Publier une demande",viewNewService:"+ Proposer un service",viewMine:"Mes demandes et chats",fSearch:"Recherche",fCountry:"Pays",fGov:"Gouvernorat",fCity:"Ville",fMyCountry:"Mon pays seulement",fNear:"Près de moi",allCountries:"Tous les pays",allGovs:"Tous les gouvernorats",searchPh:"Rechercher un service…",cityPh:"Nom de la ville",authTitle:"Connexion Pi",name:"Nom",country:"Pays",gov:"Gouvernorat",city:"Ville",piOutsideNote:"Khadamati est réservé aux Pionniers Pi — connectez-vous avec votre compte Pi depuis Pi Browser. Ouvrez l'application dans Pi Browser pour entrer automatiquement avec votre compte Pi.",piChecking:"Vérification de Pi Browser…",piDetected:"Pi Browser détecté — connexion automatique avec votre compte Pi…",piWelcome:"Connecté avec le compte Pi vérifié :",piNotBrowser:"Vous n'êtes pas dans Pi Browser, la connexion Pi vérifiée n'est donc pas disponible ici.",piAuthFailed:"Échec de la connexion Pi — vérifiez que l'application est enregistrée dans le Portail Développeur Pi.",chatPrivateNote:"Chat privé : seuls vous et l'autre partie le voient. Les numéros de téléphone n'y apparaissent jamais.",send:"Envoyer",privacyLink:"Politique de confidentialité",privacyTitle:"Politique de confidentialité",footText:"Khadamati — marché international de services à la demande pour le hackathon Pi Next. Vos données restent dans votre navigateur.",login:"Se connecter",logout:"Sortir",hello:"Bonjour,",demo:"Démo",demoCant:"Données de démonstration — impossible de contacter ou de réserver.",book:"Réserver",message:"Message",accept:"Accepter",accepted:"Acceptée",open:"Ouverte",perRide:"par trajet",perDelivery:"par livraison",perJob:"par intervention",perHour:"par heure",rating:"Note",reviews:"avis",available:"Disponible",from:"De",to:"À",passengers:"Passagers",itemType:"Type de livraison",food:"Nourriture",parcel:"Colis",subtype:"Type de service",price:"Prix",desc:"Description",title:"Titre",publish:"Publier",needLogin:"Connectez-vous d'abord pour continuer.",posted:"Publié avec succès.",requestAccepted:"Demande acceptée — ouvrez le chat pour vous entendre avec le client.",bookedChat:"Un chat privé avec le prestataire est ouvert — convenez des détails là-bas.",noResults:"Aucun résultat pour ces filtres.",noMine:"Rien ici pour le moment — publiez une demande ou proposez un service ci-dessus.",myRequests:"Mes demandes publiées",myServices:"Mes services proposés",myChats:"Mes chats privés",chatWith:"Chat avec",noChats:"Aucun chat pour le moment.",typeMsg:"Écrivez votre message…",newRequestTitle:"Publier une demande",newRequestSub:"Décrivez votre demande ; les prestataires de votre pays et gouvernorat la verront et le plus proche l'acceptera.",newServiceTitle:"Proposez votre service",newServiceSub:"Décrivez votre service, son prix en Pi et votre lieu (pays, gouvernorat, ville) pour être réservé directement.",section:"Section",budget:"Budget proposé",deleteItem:"Supprimer",deleted:"Supprimé.",loginFirstChat:"Connectez-vous d'abord pour discuter.",ownItem:"C'est votre propre annonce.",sec_transport:"Transport intelligent",sec_transport_d:"Trajets et chauffeurs proches",sec_delivery:"Livraison",sec_delivery_d:"Nourriture et colis",sec_maintenance:"Maintenance",sec_maintenance_d:"Plomberie, électricité, appareils",sec_other:"Autres services",sec_other_d:"Cours, ménage et plus",privacyBody:"<h3>Connexion Pi uniquement</h3><p>Khadamati est réservé aux Pionniers Pi : connectez-vous avec votre compte Pi depuis Pi Browser. Aucune connexion par téléphone ou e-mail. Nous ne demandons jamais votre numéro de téléphone.</p><h3>Le chat est entièrement privé</h3><p>La communication entre client et prestataire se fait dans un chat privé visible uniquement par les deux parties.</p><h3>Payer en Pi</h3><p>Tous les prix sont en Pi (π). Le paiement est convenu entre les deux parties dans le chat privé, et le paiement réel se fait depuis votre portefeuille Pi dans Pi Browser.</p><h3>Vos données restent sur votre appareil</h3><p>Cette version n'utilise aucun serveur : compte, annonces et chats sont stockés uniquement dans le navigateur de votre appareil (localStorage).</p><h3>Connexion Pi</h3><p>Dans Pi Browser, la connexion est automatique et vérifiée avec le compte Pi ouvert. Hors Pi Browser, la connexion n'est pas disponible.</p><h3>Portée internationale</h3><p>L'application est internationale car Pi est une monnaie internationale : chaque service et demande est lié à un pays, un gouvernorat et une ville, avec filtres par pays et gouvernorat ou l'option « Mon pays seulement ».</p>"},
+es:{appName:"Khadamati",tagline:"Servicios a pedido · Paga con Pi",heroTitle:"Pide cualquier servicio… el proveedor más cercano acepta",heroText:"Transporte inteligente, entregas, mantenimiento y más — en tu país, gobernación y ciudad, en cuatro idiomas. Publica una solicitud o reserva directamente y chatea en privado.",heroPi:"Todos los precios en Pi (π) · Internacional: País → Gobernación → Ciudad",viewProviders:"Proveedores",viewRequests:"Solicitudes de clientes",viewNewRequest:"+ Publicar solicitud",viewNewService:"+ Ofrecer tu servicio",viewMine:"Mis solicitudes y chats",fSearch:"Buscar",fCountry:"País",fGov:"Gobernación",fCity:"Ciudad",fMyCountry:"Solo mi país",fNear:"Cerca de mí",allCountries:"Todos los países",allGovs:"Todas las gobernaciones",searchPh:"Busca un servicio o proveedor…",cityPh:"Nombre de la ciudad",authTitle:"Entrar con Pi",name:"Nombre",country:"País",gov:"Gobernación",city:"Ciudad",piOutsideNote:"Khadamati es solo para Pioneros Pi: entra con tu cuenta Pi desde Pi Browser. Abre la app en Pi Browser para entrar automáticamente con tu cuenta Pi.",piChecking:"Comprobando Pi Browser…",piDetected:"Pi Browser detectado: iniciando sesión automáticamente con tu cuenta Pi…",piWelcome:"Sesión iniciada con cuenta Pi verificada:",piNotBrowser:"No estás dentro de Pi Browser, así que el acceso verificado con Pi no está disponible aquí.",piAuthFailed:"Error al entrar con Pi: comprueba que la app esté registrada en el Portal de Desarrolladores de Pi.",chatPrivateNote:"Chat privado: solo tú y la otra parte lo ven. Los números de teléfono nunca aparecen aquí.",send:"Enviar",privacyLink:"Política de privacidad",privacyTitle:"Política de privacidad",footText:"Khadamati — mercado internacional de servicios a pedido para el hackathon Pi Next. Tus datos se guardan solo en tu navegador.",login:"Iniciar sesión",logout:"Salir",hello:"Hola,",demo:"Demo",demoCant:"Datos de demostración: no se puede contactar ni reservar.",book:"Reservar",message:"Mensaje",accept:"Aceptar solicitud",accepted:"Aceptada",open:"Abierta",perRide:"por viaje",perDelivery:"por entrega",perJob:"por trabajo",perHour:"por hora",rating:"Valoración",reviews:"reseñas",available:"Disponible ahora",from:"Desde",to:"Hasta",passengers:"Pasajeros",itemType:"Tipo de entrega",food:"Comida",parcel:"Paquete",subtype:"Tipo de servicio",price:"Precio",desc:"Descripción",title:"Título",publish:"Publicar",needLogin:"Inicia sesión primero para continuar.",posted:"Publicado con éxito.",requestAccepted:"Aceptaste la solicitud: abre el chat para acordar con el cliente.",bookedChat:"Se abrió un chat privado con el proveedor: acuerden los detalles allí.",noResults:"Sin resultados para estos filtros.",noMine:"Nada aquí todavía: publica una solicitud u ofrece un servicio arriba.",myRequests:"Mis solicitudes publicadas",myServices:"Mis servicios ofrecidos",myChats:"Mis chats privados",chatWith:"Chat con",noChats:"Aún no hay chats.",typeMsg:"Escribe tu mensaje…",newRequestTitle:"Publicar una solicitud",newRequestSub:"Describe tu solicitud; los proveedores de tu país y gobernación la verán y el más cercano la aceptará.",newServiceTitle:"Ofrece tu servicio",newServiceSub:"Describe tu servicio, su precio en Pi y tu ubicación (país, gobernación, ciudad) para que te reserven directamente.",section:"Sección",budget:"Presupuesto sugerido",deleteItem:"Eliminar",deleted:"Eliminado.",loginFirstChat:"Inicia sesión primero para chatear.",ownItem:"Es tu propio anuncio.",sec_transport:"Transporte inteligente",sec_transport_d:"Viajes y conductores cercanos",sec_delivery:"Entregas",sec_delivery_d:"Comida y paquetes",sec_maintenance:"Mantenimiento",sec_maintenance_d:"Fontanería, electricidad, aparatos",sec_other:"Otros servicios",sec_other_d:"Clases, limpieza y más",privacyBody:"<h3>Solo acceso con Pi</h3><p>Khadamati es solo para Pioneros Pi: entra con tu cuenta Pi desde Pi Browser. No hay acceso por teléfono ni correo. Nunca pedimos tu número de teléfono.</p><h3>El chat es totalmente privado</h3><p>La comunicación entre cliente y proveedor ocurre en un chat privado visible solo para ambos.</p><h3>Pagar con Pi</h3><p>Todos los precios están en Pi (π). El pago se acuerda entre ambas partes en el chat privado, y el pago real se hace desde tu billetera Pi dentro de Pi Browser.</p><h3>Tus datos quedan en tu dispositivo</h3><p>Esta versión no usa servidor: tu cuenta, anuncios y chats se guardan solo en el navegador de tu dispositivo (localStorage).</p><h3>Acceso con Pi</h3><p>Dentro de Pi Browser el acceso es automático y verificado con la cuenta Pi abierta. Fuera de Pi Browser el acceso no está disponible.</p><h3>Alcance internacional</h3><p>La app es internacional porque Pi es una moneda internacional: cada servicio y solicitud lleva país, gobernación y ciudad, con filtros por país y gobernación u la opción «Solo mi país».</p>"}
+};
+var COUNTRIES=["مصر","السعودية","الإمارات","المغرب","الجزائر","تونس","الأردن","الكويت","قطر","ليبيا","السودان","فرنسا","إسبانيا","ألمانيا","أمريكا","الهند","إندونيسيا","نيجيريا","الفلبين","فيتنام"];
+var GOVS={"مصر":["القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","الغربية","المنوفية","القليوبية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","مطروح","البحر الأحمر","شمال سيناء","جنوب سيناء"]};
+var SECTIONS=["transport","delivery","maintenance","other"];
+var SEC_ICONS={transport:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6.5 17l1.6-5.2A2 2 0 0 1 10 10.4h4a2 2 0 0 1 1.9 1.4L17.5 17"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path d="M3 17.5h2M19 17.5h2"/></svg>',delivery:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',maintenance:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>',other:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>'};
+var PER={transport:"perRide",delivery:"perDelivery",maintenance:"perJob",other:"perHour"};
+
+/* ============ Demo data ============ */
+var DEMO_PROVIDERS=[
+{id:"dp1",demo:true,section:"transport",name:"أحمد سامي",title:"سائق خاص — سيارة حديثة مكيفة",desc:"مشاوير داخل القاهرة والجيزة، مطار القاهرة، والتزام كامل بالمواعيد. سيارة نظيفة ومكيفة.",price:2.5,country:"مصر",gov:"القاهرة",city:"مدينة نصر",rating:4.9,reviews:132,available:true},
+{id:"dp2",demo:true,section:"transport",name:"محمود حسن",title:"سائق مشاوير يومية",desc:"توصيل موظفين وطلاب ومشاوير عائلية داخل الإسكندرية وضواحيها.",price:2,country:"مصر",gov:"الإسكندرية",city:"سموحة",rating:4.7,reviews:86,available:true},
+{id:"dp3",demo:true,section:"delivery",name:"كريم وليد",title:"عامل توصيل — موتوسيكل سريع",desc:"توصيل أكل وطرود داخل الجيزة بأسرع وقت، مع تتبع بالشات خطوة بخطوة.",price:0.8,country:"مصر",gov:"الجيزة",city:"الدقي",rating:4.8,reviews:210,available:true},
+{id:"dp4",demo:true,section:"delivery",name:"سارة نبيل",title:"توصيل طرود ومستندات",desc:"توصيل آمن للمستندات والطرود الصغيرة داخل القاهرة في نفس اليوم.",price:1,country:"مصر",gov:"القاهرة",city:"المعادي",rating:4.9,reviews:64,available:true},
+{id:"dp5",demo:true,section:"maintenance",name:"عم حسن السباك",title:"سباك — تأسيس وتشطيب وصيانة",desc:"كشف تسريبات، تغيير خلاطات وسخانات، تأسيس سباكة كاملة. شغل مضمون وبسعر واضح من الأول.",price:1.5,country:"مصر",gov:"الإسكندرية",city:"سيدي جابر",rating:4.8,reviews:175,available:true},
+{id:"dp6",demo:true,section:"maintenance",name:"إبراهيم الكهربائي",title:"كهربائي — صيانة وتأسيس",desc:"تصليح أعطال الكهرباء، تركيب نجف ومفاتيح، وتأسيس شقق كاملة بأمان.",price:1.2,country:"مصر",gov:"القاهرة",city:"شبرا",rating:4.6,reviews:98,available:true},
+{id:"dp7",demo:true,section:"maintenance",name:"فني التكييفات — محمد رضا",title:"صيانة وتصليح أجهزة منزلية",desc:"تصليح تكييفات وغسالات وثلاجات في المنزل، وقطع غيار أصلية بضمان.",price:1.8,country:"مصر",gov:"الجيزة",city:"فيصل",rating:4.7,reviews:143,available:true},
+{id:"dp8",demo:true,section:"other",name:"أستاذة منى الشاذلي",title:"مدرّسة رياضيات — كل المراحل",desc:"شرح مبسط ومتابعة مستمرة، حصص في المنزل أو أونلاين، وتقارير دورية لولي الأمر.",price:2,country:"مصر",gov:"الدقهلية",city:"المنصورة",rating:5,reviews:220,available:true},
+{id:"dp9",demo:true,section:"other",name:"فريق نظافة البيت",title:"تنظيف منازل وشقق",desc:"تنظيف عميق للشقق والفلل، تنظيف بعد التشطيب، وبمواد آمنة على الأطفال.",price:3,country:"مصر",gov:"القاهرة",city:"التجمع الخامس",rating:4.8,reviews:77,available:true},
+{id:"dp10",demo:true,section:"other",name:"خالد مصمم",title:"تصميم شعارات وسوشيال ميديا",desc:"هوية بصرية كاملة ومنشورات سوشيال ميديا بتصاميم عصرية وتسليم سريع.",price:4,country:"مصر",gov:"الجيزة",city:"6 أكتوبر",rating:4.9,reviews:51,available:true}
+];
+var DEMO_REQUESTS=[
+{id:"dr1",demo:true,section:"transport",title:"مشوار من مدينة نصر إلى المطار",desc:"رحلة إلى مطار القاهرة، معانا شنطتين كبار.",from:"مدينة نصر",to:"مطار القاهرة",passengers:3,price:3,country:"مصر",gov:"القاهرة",city:"مدينة نصر",by:"عميل تجريبي",status:"open"},
+{id:"dr2",demo:true,section:"delivery",title:"توصيل طرد من الدقي إلى المعادي",desc:"طرد صغير (مستندات مهمة) محتاج يوصل النهاردة قبل المغرب.",from:"الدقي",to:"المعادي",itemType:"parcel",price:1,country:"مصر",gov:"الجيزة",city:"الدقي",by:"عميلة تجريبية",status:"open"},
+{id:"dr3",demo:true,section:"maintenance",title:"تسريب مياه في حمام الشقة",desc:"فيه تسريب تحت الحوض ومحتاج سباك ييجي النهاردة أو بكرة بالكتير.",subtype:"سباكة",price:1.5,country:"مصر",gov:"الإسكندرية",city:"سيدي جابر",by:"عميل تجريبي",status:"open"},
+{id:"dr4",demo:true,section:"other",title:"محتاج مدرس إنجليزي لابني",desc:"تأسيس إنجليزي لطالب في رابعة ابتدائي، حصتين في الأسبوع.",subtype:"تدريس",price:2,country:"مصر",gov:"الدقهلية",city:"المنصورة",by:"عميلة تجريبية",status:"open"}
+];
+</script>
+
+<script>
+"use strict";
+/* ============ State & storage ============ */
+var LS={u:"kh_users",s:"kh_session",p:"kh_providers",r:"kh_requests",c:"kh_chats",l:"kh_lang"};
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var lang=load(LS.l,"ar"); if(!I[lang]) lang="ar";
+var user=load(LS.s,null);
+if(user&&user.via!=="pi"){user=null;save(LS.s,null);} /* Pi-only: drop any old phone-based session */
+var myProviders=load(LS.p,[]);
+var myRequests=load(LS.r,[]);
+var chats=load(LS.c,[]);
+var curSection="transport", curView="providers", curChatId=null;
+function t(k){return (I[lang]&&I[lang][k])||I.ar[k]||k;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function uid(){return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.style.display="block";setTimeout(function(){el.style.display="none";},3200);}
+function allProviders(){return DEMO_PROVIDERS.concat(myProviders);}
+function allRequests(){return DEMO_REQUESTS.concat(myRequests);}
+function stars(r){var s="";for(var i=1;i<=5;i++){s+= i<=Math.round(r)?"★":"☆";}return s;}
+
+/* ============ Language ============ */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(I[lang][k])el.textContent=I[lang][k];});
+  document.querySelectorAll(".langsel button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===lang);});
+  document.getElementById("fSearch").placeholder=t("searchPh");
+  document.getElementById("fCity").placeholder=t("cityPh");
+  document.getElementById("privacyBody").innerHTML=t("privacyBody");
+  buildCountrySelects(); buildGovSelects(); renderTabs(); renderAuth(); render();
+}
+document.querySelectorAll(".langsel button").forEach(function(b){
+  b.addEventListener("click",function(){lang=b.getAttribute("data-lang");save(LS.l,lang);applyLang();});
+});
+
+/* ============ Selects ============ */
+function govOptions(country,allLabel){
+  var list=GOVS[country]||[];
+  var h=allLabel?'<option value="">'+esc(allLabel)+'</option>':"";
+  list.forEach(function(g){h+='<option value="'+esc(g)+'">'+esc(g)+'</option>';});
+  if(!list.length && !allLabel){h='<option value="">—</option>';}
+  return h;
+}
+function buildCountrySelects(){
+  var f=document.getElementById("fCountry");
+  var fv=f.value;
+  var h='<option value="">'+esc(t("allCountries"))+'</option>';
+  COUNTRIES.forEach(function(c){h+='<option value="'+esc(c)+'">'+esc(c)+'</option>';});
+  f.innerHTML=h; if(fv)f.value=fv;
+}
+function buildGovSelects(){
+  var fc=document.getElementById("fCountry").value;
+  var f=document.getElementById("fGov"); var fv=f.value;
+  if(fc && GOVS[fc]){ f.innerHTML=govOptions(fc,t("allGovs")); }
+  else { var all=[]; Object.keys(GOVS).forEach(function(c){GOVS[c].forEach(function(g){if(all.indexOf(g)<0)all.push(g);});});
+    f.innerHTML='<option value="">'+esc(t("allGovs"))+'</option>'+all.map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+'</option>';}).join(""); }
+  if(fv) f.value=fv;
+}
+document.getElementById("fCountry").addEventListener("change",function(){buildGovSelects();render();});
+
+/* ============ Tabs & views ============ */
+function renderTabs(){
+  var h="";
+  SECTIONS.forEach(function(s){
+    h+='<button class="tab'+(s===curSection?" on":"")+'" data-sec="'+s+'"><span class="ic">'+SEC_ICONS[s]+'</span><b>'+esc(t("sec_"+s))+'</b><span>'+esc(t("sec_"+s+"_d"))+'</span></button>';
+  });
+  document.getElementById("sectionTabs").innerHTML=h;
+  document.querySelectorAll("#sectionTabs .tab").forEach(function(b){
+    b.addEventListener("click",function(){curSection=b.getAttribute("data-sec");if(curView==="mine")curView="providers";syncSubNav();renderTabs();render();});
+  });
+}
+function syncSubNav(){
+  document.querySelectorAll("#subNav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-view")===curView);});
+}
+document.querySelectorAll("#subNav button").forEach(function(b){
+  b.addEventListener("click",function(){
+    curView=b.getAttribute("data-view");
+    if((curView==="newrequest"||curView==="newservice"||curView==="mine")&&!user){toast(t("needLogin"));openModal("authModal");return;}
+    syncSubNav();render();
+  });
+});
+
+/* ============ Filters ============ */
+function passFilters(item){
+  var q=document.getElementById("fSearch").value.trim().toLowerCase();
+  var fc=document.getElementById("fCountry").value;
+  var fg=document.getElementById("fGov").value;
+  var fcity=document.getElementById("fCity").value.trim().toLowerCase();
+  var myC=document.getElementById("fMyCountry").checked;
+  var near=document.getElementById("fNear").checked;
+  if(myC){ if(!user){toast(t("needLogin"));document.getElementById("fMyCountry").checked=false;return false;} if(item.country!==user.country)return false; }
+  if(fc && item.country!==fc) return false;
+  if(fg && item.gov!==fg) return false;
+  if(fcity && String(item.city||"").toLowerCase().indexOf(fcity)<0) return false;
+  if(near){ if(!user){toast(t("needLogin"));document.getElementById("fNear").checked=false;return false;}
+    if(!(item.city===user.city || item.gov===user.gov)) return false; }
+  if(q){ var hay=((item.title||"")+" "+(item.desc||"")+" "+(item.name||"")+" "+(item.city||"")+" "+(item.gov||"")+" "+(item.country||"")).toLowerCase(); if(hay.indexOf(q)<0)return false; }
+  return true;
+}
+["fSearch","fCity"].forEach(function(id){document.getElementById(id).addEventListener("input",render);});
+["fGov","fMyCountry","fNear"].forEach(function(id){document.getElementById(id).addEventListener("change",render);});
+
+/* ============ Rendering ============ */
+function locChips(it){
+  return '<span class="chip loc">'+esc(it.city)+'</span><span class="chip">'+esc(it.gov)+'</span><span class="chip">'+esc(it.country)+'</span>';
+}
+function providerCard(p){
+  var demo=p.demo?'<span class="demo-badge">'+esc(t("demo"))+' — '+esc(t("demoCant"))+'</span>':"";
+  var btns;
+  if(p.demo){ btns='<button class="btn light" disabled>'+esc(t("book"))+'</button>'; }
+  else if(user && p.ownerId===user.id){ btns='<button class="btn light sm" data-del-prov="'+p.id+'">'+esc(t("deleteItem"))+'</button>'; }
+  else { btns='<button class="btn" data-book="'+p.id+'">'+esc(t("book"))+'</button><button class="btn ghost" data-book="'+p.id+'">'+esc(t("message"))+'</button>'; }
+  return '<article class="card"><div style="display:flex;gap:10px;align-items:center"><span class="avatar">'+esc((p.name||"?").charAt(0))+'</span><div><b>'+esc(p.name)+'</b><div class="stars">'+stars(p.rating||5)+' '+Number(p.rating||5).toFixed(1)+' <small style="color:var(--muted)">('+ (p.reviews||0) +' '+esc(t("reviews"))+')</small></div></div></div>'
+    +'<h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'
+    +'<div class="meta">'+locChips(p)+(p.available?'<span class="chip" style="color:var(--ok)">● '+esc(t("available"))+'</span>':"")+'</div>'
+    + demo
+    +'<div class="price">'+Number(p.price).toString()+' π <small>/ '+esc(t(PER[p.section]))+'</small></div>'
+    +'<div class="actions">'+btns+'</div></article>';
+}
+function requestCard(r){
+  var demo=r.demo?'<span class="demo-badge">'+esc(t("demo"))+' — '+esc(t("demoCant"))+'</span>':"";
+  var details="";
+  if(r.section==="transport"||r.section==="delivery"){
+    details='<div class="meta"><span class="chip">'+esc(t("from"))+': '+esc(r.from||"—")+'</span><span class="chip">'+esc(t("to"))+': '+esc(r.to||"—")+'</span>'
+      +(r.passengers?'<span class="chip">'+esc(t("passengers"))+': '+esc(r.passengers)+'</span>':"")
+      +(r.itemType?'<span class="chip">'+esc(t("itemType"))+': '+esc(t(r.itemType==="food"?"food":"parcel"))+'</span>':"")+'</div>';
+  } else if(r.subtype){ details='<div class="meta"><span class="chip">'+esc(t("subtype"))+': '+esc(r.subtype)+'</span></div>'; }
+  var btns;
+  if(r.demo){ btns='<button class="btn light" disabled>'+esc(t("accept"))+'</button>'; }
+  else if(user && r.ownerId===user.id){ btns='<button class="btn light sm" data-del-req="'+r.id+'">'+esc(t("deleteItem"))+'</button>'; }
+  else if(r.status==="accepted"){ btns='<span class="status-acc">'+esc(t("accepted"))+'</span>'; }
+  else { btns='<button class="btn" data-accept="'+r.id+'">'+esc(t("accept"))+'</button>'; }
+  return '<article class="card"><h3>'+esc(r.title)+'</h3><p>'+esc(r.desc)+'</p>'+details
+    +'<div class="meta">'+locChips(r)+'<span class="chip">'+(r.status==="accepted"?'<span class="status-acc">'+esc(t("accepted"))+'</span>':'<span class="status-open">● '+esc(t("open"))+'</span>')+'</span></div>'
+    + demo
+    +'<div class="price">'+Number(r.price).toString()+' π <small>'+esc(t("budget"))+'</small></div>'
+    +'<div class="actions">'+btns+'</div></article>';
+}
+function render(){
+  var list=document.getElementById("listArea"), form=document.getElementById("formArea"), mine=document.getElementById("mineArea");
+  list.innerHTML=""; form.innerHTML=""; mine.innerHTML="";
+  document.getElementById("filters").classList.toggle("hidden",!(curView==="providers"||curView==="requests"));
+  if(curView==="providers"){
+    var ps=allProviders().filter(function(p){return p.section===curSection && passFilters(p);});
+    list.innerHTML= ps.length? '<div class="grid">'+ps.map(providerCard).join("")+'</div>' : '<div class="empty">'+esc(t("noResults"))+'</div>';
+  } else if(curView==="requests"){
+    var rs=allRequests().filter(function(r){return r.section===curSection && passFilters(r);});
+    list.innerHTML= rs.length? '<div class="grid">'+rs.map(requestCard).join("")+'</div>' : '<div class="empty">'+esc(t("noResults"))+'</div>';
+  } else if(curView==="newrequest"){ form.innerHTML=requestFormHTML(); bindRequestForm(); }
+  else if(curView==="newservice"){ form.innerHTML=serviceFormHTML(); bindServiceForm(); }
+  else if(curView==="mine"){ mine.innerHTML=mineHTML(); bindMine(); }
+  bindCards();
+}
+function bindCards(){
+  document.querySelectorAll("[data-book]").forEach(function(b){b.addEventListener("click",function(){bookProvider(b.getAttribute("data-book"));});});
+  document.querySelectorAll("[data-accept]").forEach(function(b){b.addEventListener("click",function(){acceptRequest(b.getAttribute("data-accept"));});});
+  document.querySelectorAll("[data-del-prov]").forEach(function(b){b.addEventListener("click",function(){myProviders=myProviders.filter(function(x){return x.id!==b.getAttribute("data-del-prov");});save(LS.p,myProviders);toast(t("deleted"));render();});});
+  document.querySelectorAll("[data-del-req]").forEach(function(b){b.addEventListener("click",function(){myRequests=myRequests.filter(function(x){return x.id!==b.getAttribute("data-del-req");});save(LS.r,myRequests);toast(t("deleted"));render();});});
+}
+
+/* ============ Forms ============ */
+function locFields(prefix){
+  return '<div class="field"><label>'+esc(t("country"))+'</label><select id="'+prefix+'Country">'+COUNTRIES.map(function(c){return '<option value="'+esc(c)+'"'+(user&&user.country===c?" selected":(c==="مصر"&&!user?" selected":""))+'>'+esc(c)+'</option>';}).join("")+'</select></div>'
+  +'<div class="field"><label>'+esc(t("gov"))+'</label><input id="'+prefix+'Gov" value="'+esc(user?user.gov:"")+'" placeholder="القاهرة / الجيزة / …"></div>'
+  +'<div class="field"><label>'+esc(t("city"))+'</label><input id="'+prefix+'City" value="'+esc(user?user.city:"")+'"></div>';
+}
+function sectionSpecificFields(kind){
+  if(curSection==="transport"){
+    return '<div class="field"><label>'+esc(t("from"))+'</label><input id="spFrom" required></div><div class="field"><label>'+esc(t("to"))+'</label><input id="spTo" required></div><div class="field"><label>'+esc(t("passengers"))+'</label><input id="spPass" type="number" min="1" max="14" value="1"></div>';
+  }
+  if(curSection==="delivery"){
+    return '<div class="field"><label>'+esc(t("from"))+'</label><input id="spFrom" required></div><div class="field"><label>'+esc(t("to"))+'</label><input id="spTo" required></div><div class="field"><label>'+esc(t("itemType"))+'</label><select id="spItem"><option value="food">'+esc(t("food"))+'</option><option value="parcel">'+esc(t("parcel"))+'</option></select></div>';
+  }
+  return '<div class="field full"><label>'+esc(t("subtype"))+'</label><input id="spSub" placeholder="'+(curSection==="maintenance"?"سباكة / كهرباء / أجهزة…":"تدريس / تنظيف / تصميم…")+'"></div>';
+}
+function requestFormHTML(){
+  return '<div class="panel"><h2>'+esc(t("newRequestTitle"))+' — '+esc(t("sec_"+curSection))+'</h2><p class="sub">'+esc(t("newRequestSub"))+'</p>'
+  +'<form id="reqForm"><div class="fgrid">'
+  +'<div class="field full"><label>'+esc(t("title"))+'</label><input id="rqTitle" required></div>'
+  + sectionSpecificFields("request")
+  +'<div class="field full"><label>'+esc(t("desc"))+'</label><textarea id="rqDesc" required></textarea></div>'
+  +'<div class="field"><label>'+esc(t("budget"))+' (π)</label><input id="rqPrice" type="number" min="0" step="0.1" required></div>'
+  + locFields("rq")
+  +'</div><button class="btn" type="submit" style="margin-top:14px">'+esc(t("publish"))+'</button></form></div>';
+}
+function serviceFormHTML(){
+  return '<div class="panel"><h2>'+esc(t("newServiceTitle"))+' — '+esc(t("sec_"+curSection))+'</h2><p class="sub">'+esc(t("newServiceSub"))+'</p>'
+  +'<form id="svcForm"><div class="fgrid">'
+  +'<div class="field full"><label>'+esc(t("title"))+'</label><input id="svTitle" required></div>'
+  +'<div class="field full"><label>'+esc(t("desc"))+'</label><textarea id="svDesc" required></textarea></div>'
+  +'<div class="field"><label>'+esc(t("price"))+' (π) / '+esc(t(PER[curSection]))+'</label><input id="svPrice" type="number" min="0" step="0.1" required></div>'
+  +'<div class="field"><label>'+esc(t("subtype"))+'</label><input id="svSub"></div>'
+  + locFields("sv")
+  +'</div><button class="btn" type="submit" style="margin-top:14px">'+esc(t("publish"))+'</button></form></div>';
+}
+function bindRequestForm(){
+  document.getElementById("reqForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var r={id:uid(),section:curSection,title:document.getElementById("rqTitle").value.trim(),desc:document.getElementById("rqDesc").value.trim(),price:parseFloat(document.getElementById("rqPrice").value)||0,country:document.getElementById("rqCountry").value,gov:document.getElementById("rqGov").value.trim(),city:document.getElementById("rqCity").value.trim(),by:user.name,ownerId:user.id,status:"open"};
+    if(curSection==="transport"||curSection==="delivery"){ r.from=document.getElementById("spFrom").value.trim(); r.to=document.getElementById("spTo").value.trim(); }
+    if(curSection==="transport"){ r.passengers=document.getElementById("spPass").value; }
+    if(curSection==="delivery"){ r.itemType=document.getElementById("spItem").value; }
+    if(curSection==="maintenance"||curSection==="other"){ var s=document.getElementById("spSub"); if(s) r.subtype=s.value.trim(); }
+    myRequests.unshift(r); save(LS.r,myRequests); toast(t("posted")); curView="requests"; syncSubNav(); render();
+  });
+}
+function bindServiceForm(){
+  document.getElementById("svcForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var p={id:uid(),section:curSection,name:user.name,title:document.getElementById("svTitle").value.trim(),desc:document.getElementById("svDesc").value.trim(),price:parseFloat(document.getElementById("svPrice").value)||0,country:document.getElementById("svCountry").value,gov:document.getElementById("svGov").value.trim(),city:document.getElementById("svCity").value.trim(),rating:5,reviews:0,available:true,ownerId:user.id};
+    myProviders.unshift(p); save(LS.p,myProviders); toast(t("posted")); curView="providers"; syncSubNav(); render();
+  });
+}
+
+/* ============ Mine & chats ============ */
+function mineHTML(){
+  var mr=myRequests, ms=myProviders;
+  var myChats=chats.filter(function(c){return c.a===user.id||c.b===user.id;});
+  var h='<div class="panel"><h2>'+esc(t("myRequests"))+'</h2>';
+  h+= mr.length? '<div class="grid">'+mr.map(requestCard).join("")+'</div>' : '<p class="sub">'+esc(t("noMine"))+'</p>';
+  h+='<h2>'+esc(t("myServices"))+'</h2>';
+  h+= ms.length? '<div class="grid">'+ms.map(providerCard).join("")+'</div>' : '<p class="sub">'+esc(t("noMine"))+'</p>';
+  h+='<h2>'+esc(t("myChats"))+'</h2>';
+  if(myChats.length){ h+='<div class="chatlist">'+myChats.map(function(c){var other=c.a===user.id?c.bName:c.aName;return '<button class="chatitem" data-chat="'+c.id+'"><b>'+esc(t("chatWith"))+' '+esc(other)+'</b><span>'+esc(c.about)+'</span></button>';}).join("")+'</div>'; }
+  else h+='<p class="sub">'+esc(t("noChats"))+'</p>';
+  return h+'</div>';
+}
+function bindMine(){
+  bindCards();
+  document.querySelectorAll("[data-chat]").forEach(function(b){b.addEventListener("click",function(){openChat(b.getAttribute("data-chat"));});});
+}
+function findOrChat(otherId,otherName,about){
+  var ex=chats.filter(function(c){return (c.a===user.id&&c.b===otherId)||(c.b===user.id&&c.a===otherId);})[0];
+  if(ex) return ex;
+  var c={id:uid(),a:user.id,aName:user.name,b:otherId,bName:otherName,about:about,msgs:[]};
+  chats.unshift(c); save(LS.c,chats); return c;
+}
+function bookProvider(pid){
+  if(!user){toast(t("loginFirstChat"));openModal("authModal");return;}
+  var p=allProviders().filter(function(x){return x.id===pid;})[0]; if(!p)return;
+  if(p.demo){toast(t("demoCant"));return;}
+  if(p.ownerId===user.id){toast(t("ownItem"));return;}
+  var c=findOrChat(p.ownerId,p.name,p.title+" — "+p.price+" π");
+  toast(t("bookedChat")); openChat(c.id);
+}
+function acceptRequest(rid){
+  if(!user){toast(t("loginFirstChat"));openModal("authModal");return;}
+  var r=allRequests().filter(function(x){return x.id===rid;})[0]; if(!r)return;
+  if(r.demo){toast(t("demoCant"));return;}
+  if(r.ownerId===user.id){toast(t("ownItem"));return;}
+  var mine=myRequests.filter(function(x){return x.id===rid;})[0];
+  var target=mine||r; target.status="accepted";
+  var idx=-1; for(var i=0;i<myRequests.length;i++){ if(myRequests[i].id===rid){idx=i;break;} }
+  if(idx<0){ /* request belongs to another local user record; mark via stored copy */
+    var stored=load("kh_req_status",{}); stored[rid]="accepted"; save("kh_req_status",stored); }
+  save(LS.r,myRequests);
+  var c=findOrChat(r.ownerId,r.by,r.title+" — "+r.price+" π");
+  toast(t("requestAccepted")); openChat(c.id); render();
+}
+function openChat(cid){
+  curChatId=cid;
+  var c=chats.filter(function(x){return x.id===cid;})[0]; if(!c)return;
+  var other=c.a===user.id?c.bName:c.aName;
+  document.getElementById("chatTitle").textContent=t("chatWith")+" "+other;
+  renderMsgs(); openModal("chatModal");
+}
+function renderMsgs(){
+  var c=chats.filter(function(x){return x.id===curChatId;})[0]; if(!c)return;
+  var box=document.getElementById("chatMsgs");
+  box.innerHTML=c.msgs.map(function(m){return '<div class="msg '+(m.from===user.id?"me":"them")+'">'+esc(m.text)+'<small>'+esc(m.name)+'</small></div>';}).join("")||'<p class="sub">'+esc(t("noChats"))+'</p>';
+  box.scrollTop=box.scrollHeight;
+}
+document.getElementById("chatForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var inp=document.getElementById("chatInput"); var txt=inp.value.trim(); if(!txt)return;
+  var c=chats.filter(function(x){return x.id===curChatId;})[0]; if(!c)return;
+  c.msgs.push({from:user.id,name:user.name,text:txt,at:Date.now()}); save(LS.c,chats); inp.value=""; renderMsgs();
+});
+document.getElementById("chatInput").placeholder="";
+
+/* ============ Modals ============ */
+function openModal(id){document.getElementById(id).classList.add("open");}
+function closeModal(id){document.getElementById(id).classList.remove("open");}
+document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){closeModal(b.getAttribute("data-close"));});});
+document.querySelectorAll(".overlay").forEach(function(o){o.addEventListener("click",function(e){if(e.target===o)o.classList.remove("open");});});
+document.getElementById("privacyBtn").addEventListener("click",function(){openModal("privacyModal");});
+
+/* ============ Auth ============ */
+function renderAuth(){
+  var area=document.getElementById("authArea");
+  if(user){
+    area.innerHTML='<span class="userchip"><span class="avatar">'+esc(user.name.charAt(0))+'</span><span>'+esc(t("hello"))+' '+esc(user.name)+'</span><button class="btn light sm" id="logoutBtn">'+esc(t("logout"))+'</button></span>';
+    document.getElementById("logoutBtn").addEventListener("click",function(){user=null;save(LS.s,null);renderAuth();render();});
+  } else {
+    area.innerHTML='<button class="btn" id="loginBtn">'+esc(t("login"))+'</button>';
+    document.getElementById("loginBtn").addEventListener("click",function(){openModal("authModal");tryPiAuto();});
+  }
+}
+/* ============ Pi SDK ============ */
+var piTried=false;
+function onIncompletePayment(payment){/* demo: no server verification in static build */}
+function tryPiAuto(){
+  var st=document.getElementById("piStatus");
+  if(user&&user.via==="pi"){ st.innerHTML='<p class="notice info">'+esc(t("piWelcome"))+' <b>'+esc(user.name)+'</b></p>'; return; }
+  st.innerHTML='<p class="notice info">'+esc(t("piChecking"))+'</p>';
+  if(typeof Pi==="undefined"){ st.innerHTML='<p class="notice warn">'+esc(t("piNotBrowser"))+'</p>'; return; }
+  try{
+    Pi.init({version:"2.0",sandbox:false});
+    Pi.authenticate(["username","payments"],onIncompletePayment).then(function(auth){
+      if(auth&&auth.user&&auth.user.username){
+        user={id:"pi_"+auth.user.username,name:auth.user.username,country:"مصر",gov:"",city:"",via:"pi"};
+        save(LS.s,user);
+        st.innerHTML='<p class="notice info">'+esc(t("piWelcome"))+' <b>'+esc(user.name)+'</b></p>';
+        toast(t("piWelcome")+" "+user.name);
+        setTimeout(function(){closeModal("authModal");renderAuth();render();},700);
+      }
+    }).catch(function(){ st.innerHTML='<p class="notice warn">'+esc(t("piAuthFailed"))+'</p>'; });
+  }catch(e){ st.innerHTML='<p class="notice warn">'+esc(t("piAuthFailed"))+'</p>'; }
+}
+/* Auto Pi login when the page opens inside Pi Browser */
+window.addEventListener("load",function(){ if(!user){ try{ if(typeof Pi!=="undefined"){ document.getElementById("piStatus").innerHTML='<p class="notice info">'+esc(t("piDetected"))+'</p>'; tryPiAuto(); } }catch(e){} } });
+
+/* ============ Init ============ */
+applyLang();
+syncSubNav();
+</script>
+</body>
+</html>
